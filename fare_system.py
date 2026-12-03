@@ -1,6 +1,6 @@
 # CS3 Pair Assessment: Fare System
 
-# Authors: Niño Joseph T. Fresco
+# Authors: Darren Timothy C. Larosa, Niño Joseph T. Fresco
 
 # Section: 9-Lithium
 
@@ -13,10 +13,10 @@ class Vehicle(ABC):
     
     def get_plate_number(self):
         return self.__plate_number
-    
+
     def set_plate_number(self, plate_number):
         self.__plate_number = plate_number
-    
+
     def get_capacity(self):
         return self.__capacity
 
@@ -29,7 +29,7 @@ class Vehicle(ABC):
     @abstractmethod
     def compute_fare(self, distance_km):
         pass
-    
+
     @abstractmethod
     def describe(self):
         pass
@@ -59,4 +59,35 @@ class Jeepney(Vehicle):
         )
 
 # ===== Tricycle class (Developer B) =====
+class Tricycle(Vehicle):
+    def __init__(self, plate_number, capacity, barangay):
+        super().__init__(plate_number, capacity)
+        self.__barangay = barangay
+
+    def get_barangay(self):
+        return self.__barangay
+
+    def set_barangay(self, barangay):
+        self.__barangay = barangay
+
+    def compute_fare(self, distance_km):
+        if distance_km <= 2:
+            return 20.00
+        return 20.00 + (distance_km - 2) * 5.00
+
+    def describe(self):
+        return (
+            f"Tricycle {self.get_plate_number()} | "
+            f"Barangay: {self.__barangay} | "
+            f"Seats: {self.get_capacity()}"
+        )
+
 # ===== Test code (Part 6 only) =====
+jeep = Jeepney("NXT 4521", 22, "Cubao - Quiapo")
+trike = Tricycle("TRX 108", 3, "San Isidro")
+print(jeep.describe())
+print(f"Jeepney fare, 3 km: {jeep.compute_fare(3):.2f}")
+print(f"Jeepney fare, 10 km: {jeep.compute_fare(10):.2f}")
+print(trike.describe())
+print(f"Tricycle fare, 2 km: {trike.compute_fare(2):.2f}")
+print(f"Tricycle fare, 5 km: {trike.compute_fare(5):.2f}")
