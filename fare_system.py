@@ -1,6 +1,6 @@
 # CS3 Pair Assessment: Fare System
 
-# Authors: Darren Timothy C. Larosa
+# Authors: Niño Joseph T. Fresco
 
 # Section: 9-Lithium
 
@@ -35,27 +35,28 @@ class Vehicle(ABC):
         pass
 
 # ===== Jeepney class (Developer A) =====
-# ===== Tricycle class (Developer B) =====
-class Tricycle(Vehicle):
-    def __init__(self, plate_number, capacity, barangay):
+class Jeepney(Vehicle):
+    def __init__(self, plate_number, capacity, route):
         super().__init__(plate_number, capacity)
-        self.__barangay = barangay
-    
-    def get_barangay(self):
-        return self.__barangay
+        self.__route = route
 
-    def set_barangay(self, barangay):
-        self.__baranggay = barangay
+    def get_route(self):
+        return self.__route
+
+    def set_route(self, route):
+        self.__route = route
 
     def compute_fare(self, distance_km):
-        if distance_km <= 2:
-            return 20.00
-        return 20.00 + (distance_km - 2) * 5.00
+        if distance_km <= 4:
+            return 13.00
+        return 13.00 + (distance_km - 4) * 1.80
 
     def describe(self):
         return (
-            f"Tricycle: {self.get_plate_number()} | "
-            f"Barangay: {self.__barangay} | "
+            f"Jeepney {self.get_plate_number()} | "
+            f"Route: {self.__route} | "
             f"Seats: {self.get_capacity()}"
         )
+
+# ===== Tricycle class (Developer B) =====
 # ===== Test code (Part 6 only) =====
